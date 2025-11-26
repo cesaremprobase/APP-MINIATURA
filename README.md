@@ -141,6 +141,19 @@ python -m pytest --cov      # Coverage
 
 ## 📊 **Funcionalidades Avanzadas**
 
+### 🆓 Combinación de imágenes sin coste
+- Nuevo script `backend/image_combiner.py` basado en Pillow para fusionar imágenes localmente sin depender de APIs de pago.
+- Modos disponibles: horizontal, vertical y grilla con padding y color de fondo configurables.
+- Uso rápido: `python -m backend.image_combiner --mode grid --output combinado.jpg imagen1.png imagen2.png`.
+- Cómo usarlo paso a paso:
+  1) Instala Pillow (ya está en `backend/requirements.txt`): `cd backend && pip install -r requirements.txt`
+  2) Ejecuta el combinador desde la raíz o dentro de `backend/`:
+     - Horizontal: `python -m backend.image_combiner --mode side --output salida.jpg img1.png img2.png`
+     - Vertical: `python -m backend.image_combiner --mode stack --output salida.jpg img1.png img2.png`
+     - Grilla (n columnas): `python -m backend.image_combiner --mode grid --columns 3 --output salida.jpg img1.png img2.png img3.png`
+  3) Opcionales: `--padding 12` para separar imágenes, `--background 255,255,255` para fondo blanco.
+  4) El resultado se guarda en la ruta indicada en `--output` en formato JPG (se fuerza a RGB).
+
 ### **🎯 Smart Batch Processing**
 - **Problema Resuelto:** Los modelos de IA tienen precisión variable
 - **Solución:** Genera 10 imágenes → Filtra automáticamente → Presenta las 3 mejores
